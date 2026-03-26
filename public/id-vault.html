@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/css/style.css">
+    <title>ID Vault</title>
+</head>
+<body>
+    <div class="container" style="max-width: 500px; margin-top: 100px;">
+        <div class="glass-panel" style="text-align: center;">
+            <h2>ID Recovery Vault</h2>
+            <input type="text" id="idInput" placeholder="Enter Student ID">
+            <button class="btn-primary" id="searchBtn" style="margin-top: 20px;">Check Status</button>
+            <div id="idResult" style="margin-top: 20px; display: none; padding: 15px; border-radius: 10px;"></div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('searchBtn').onclick = async () => {
+            const id = document.getElementById('idInput').value;
+            const res = await fetch('/api/search-id', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ idNumber: id })
+            });
+            const data = await res.json();
+            const box = document.getElementById('idResult');
+            box.style.display = 'block';
+            box.innerHTML = data.found ? `✅ Found at: ${data.location}` : `❌ Not found yet.`;
+            box.style.background = data.found ? 'rgba(16, 185, 129, 0.2)' : 'rgba(239, 68, 68, 0.2)';
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Report Item</title>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="items.html">Gallery</a>
+    </nav>
+
+    <div class="container" style="max-width: 700px;">
+        <div class="glass-panel">
+            <h2>Report an Item</h2>
+            <form action="/api/report" method="POST" enctype="multipart/form-data">
+                <label>What did you find/lose?</label>
+                <input type="text" name="title" placeholder="Item Name" required>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <label>Category</label>
+                        <select name="category">
+                            <option>Electronics</option>
+                            <option>ID Cards</option>
+                            <option>Books</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Type</label>
+                        <select name="type">
+                            <option value="Lost">I Lost This</option>
+                            <option value="Found">I Found This</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label>Location</label>
+                <input type="text" name="location" placeholder="e.g. Student Union, Room 402" required>
+
+                <label>Description / Student ID (if ID card)</label>
+                <textarea name="description" rows="3" style="width: 100%; background: rgba(255,255,255,0.05); color: white; border: 1px solid var(--border); border-radius: 8px; padding: 10px;"></textarea>
+                
+                <input type="text" name="studentId" placeholder="ID Number (Only for found ID cards)">
+
+                <label>Upload Photo</label>
+                <input type="file" name="image" accept="image/*">
+
+                <button type="submit" class="btn-primary" style="margin-top: 20px;">Submit Report</button>
+            </form>
+        </div>
+    </div>
+    <script src="/js/report.js"></script>
+</body>
+</html>
+</body>
+</html>
